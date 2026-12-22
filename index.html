@@ -10,8 +10,12 @@
 </style>
 </head>
 <body>
-<!-- 안드로이드에서 script.google.com 링크를 드라이브 앱이 가로채지 않도록, 웹 앱을 이 페이지 안에 띄운다. -->
-<iframe id="app" title="우리반 보드" allow="clipboard-write"></iframe>
+<!--
+  웹 앱을 이 페이지 안에 띄운다.
+  credentialless: 구글 로그인 정보(쿠키)를 보내지 않고 불러온다. 브라우저에 구글 계정이 여러 개 로그인되어 있으면
+  Apps Script 웹 앱이 "현재 파일을 열 수 없습니다"로 막히는 문제를 피한다. (보드는 익명으로도 열리게 배포되어 있다)
+-->
+<iframe id="app" title="우리반 보드" allow="clipboard-write" credentialless></iframe>
 <script>
   const WEBAPP = 'https://script.google.com/macros/s/AKfycbwGK2RcAVpZ6g4Mdetlp-q_RFh1QRWzBHrCyve1SKYhiY3Y5jlTJ-jLx4kjbApMZSH1/exec';
   const board = new URLSearchParams(location.search).get('board');
