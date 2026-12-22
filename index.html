@@ -19,7 +19,21 @@
 <script>
   const WEBAPP = 'https://script.google.com/macros/s/AKfycbwGK2RcAVpZ6g4Mdetlp-q_RFh1QRWzBHrCyve1SKYhiY3Y5jlTJ-jLx4kjbApMZSH1/exec';
   const board = new URLSearchParams(location.search).get('board');
-  document.getElementById('app').src = WEBAPP + (board ? '?board=' + encodeURIComponent(board) : '');
+
+  // 기기 번호: 좋아요를 기기마다 한 번만 누르게 하는 무작위 번호(개인 정보 아님). 이 페이지의 저장소에 오래 남는다.
+  let uid = '';
+  try {
+    uid = localStorage.getItem('wlogBoardUid') || '';
+    if (!/^[a-z0-9]{8,40}$/i.test(uid)) {
+      uid = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem('wlogBoardUid', uid);
+    }
+  } catch (e) { uid = ''; }
+
+  const q = new URLSearchParams();
+  if (board) q.set('board', board);
+  if (uid) q.set('uid', uid);
+  document.getElementById('app').src = WEBAPP + (q.toString() ? '?' + q : '');
 </script>
 </body>
 </html>
